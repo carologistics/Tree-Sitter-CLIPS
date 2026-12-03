@@ -107,7 +107,7 @@
     },
     "string": {
       "type": "PATTERN",
-      "value": "\\\"([^\\\"\\\\]|\\\\.)*\\\""
+      "value": "\\\"([^\\\"\\\\]|\\\\(.|\\n))*\\\""
     },
     "invalid_variable_name": {
       "type": "IMMEDIATE_TOKEN",
@@ -249,11 +249,39 @@
       ]
     },
     "symbol": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_symbol_word"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_symbol_colon"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "_symbol_word": {
       "type": "PREC",
       "value": 3,
       "content": {
         "type": "PATTERN",
         "value": "([^\\s\"()&|~;<?$:]|<|\\$[^\\s\"()&|~;<?:])[^\\s\"()&|~;<:]*(:[^\\s\"()&|~;<:]+)*|\\$"
+      }
+    },
+    "_symbol_colon": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": ":"
       }
     },
     "function_name": {
@@ -380,7 +408,12 @@
             "name": "_variable_symbol"
           },
           {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "PATTERN",
+              "value": ":"
+            },
+            "named": false,
             "value": ":"
           },
           {
@@ -2886,7 +2919,12 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "PATTERN",
+                "value": ":"
+              },
+              "named": false,
               "value": ":"
             },
             {

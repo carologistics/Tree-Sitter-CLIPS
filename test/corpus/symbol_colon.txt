@@ -1,0 +1,101 @@
+================================================================================
+A symbol may end in a single colon; :: stays a module separator
+================================================================================
+
+(defrule MAIN::r
+  (item (name ?x&:(> ?x 1)))
+  =>
+  (printout t actions: foo:) (str-cat \ x:y 12:30 http://x.org MAIN::sym) (focus MAIN::x) (UTIL::double 21))
+(defmessage-handler Foo bar () ?self:slot)
+
+--------------------------------------------------------------------------------
+
+(CLIPS_program
+  (construct
+    (defrule_construct
+      (name
+        (qualified_name
+          (symbol)
+          (symbol)))
+      (defrule_body
+        (conditional_element
+          (pattern_CE
+            (template_pattern_CE
+              (name
+                (symbol))
+              (LHS_slot
+                (single_field_LHS_slot
+                  (name
+                    (symbol))
+                  (constraint
+                    (connected_constraint
+                      (single_constraint
+                        (term
+                          (single_field_variable
+                            (symbol))))
+                      (connected_constraint
+                        (single_constraint
+                          (term
+                            (function_call
+                              (function_name)
+                              (variable
+                                (single_field_variable
+                                  (symbol)))
+                              (constant
+                                (number
+                                  (integer))))))))))))))
+        (action
+          (function_call
+            (function_name
+              (symbol))
+            (constant
+              (symbol))
+            (constant
+              (symbol))
+            (constant
+              (symbol))))
+        (action
+          (function_call
+            (function_name
+              (symbol))
+            (constant
+              (symbol))
+            (constant
+              (symbol))
+            (constant
+              (symbol))
+            (constant
+              (symbol))
+            (constant
+              (qualified_name
+                (symbol)
+                (symbol)))))
+        (action
+          (function_call
+            (function_name
+              (symbol))
+            (constant
+              (qualified_name
+                (symbol)
+                (symbol)))))
+        (action
+          (function_call
+            (function_name
+              (qualified_name
+                (symbol)
+                (symbol)))
+            (constant
+              (number
+                (integer))))))))
+  (construct
+    (defmessage_handler_construct
+      (name
+        (symbol))
+      (name
+        (symbol))
+      (action
+        (variable
+          (special_variable
+            (symbol)
+            (name
+              (symbol))))))))

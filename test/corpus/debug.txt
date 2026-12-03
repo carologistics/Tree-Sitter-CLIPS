@@ -22,15 +22,14 @@ Return statements
               (name
                 (symbol))
               (LHS_slot
-                (multifield_LHS_slot
+                (single_field_LHS_slot
                   (name
                     (symbol))
-                  (constraint)
                   (constraint
                     (connected_constraint
                       (single_constraint
                         (term
-                          (constant
+                          (single_field_variable
                             (symbol)))))))))))
         (comment_line)
         (action

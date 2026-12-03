@@ -1,0 +1,33 @@
+================================================================================
+Strings: escapes, backslash before a line break, raw line breaks
+================================================================================
+
+(deffunction f ()
+  (build "(defrule r \
+  => (printout t \"hi\" crlf))")
+  (str-cat "a\\" "b\"c" "multi
+line"))
+
+--------------------------------------------------------------------------------
+
+(CLIPS_program
+  (construct
+    (deffunction_construct
+      (name
+        (symbol))
+      (action
+        (function_call
+          (function_name
+            (symbol))
+          (constant
+            (string))))
+      (action
+        (function_call
+          (function_name
+            (symbol))
+          (constant
+            (string))
+          (constant
+            (string))
+          (constant
+            (string)))))))

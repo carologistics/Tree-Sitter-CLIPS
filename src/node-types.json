@@ -2574,11 +2574,6 @@
     "fields": {}
   },
   {
-    "type": "string",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "string_list",
     "named": true,
     "fields": {},
@@ -3414,6 +3409,10 @@
   {
     "type": "storage",
     "named": false
+  },
+  {
+    "type": "string",
+    "named": true
   },
   {
     "type": "test",
