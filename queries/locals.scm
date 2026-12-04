@@ -93,9 +93,11 @@
 (loop_for_count_binding
   (single_field_variable) @local.definition.var)
 
-; bind's target is a definition, not a read.
+; bind's target is a definition, not a read. Only the variable right after
+; bind counts. Variables in the value are reads.
 (function_call
   (function_name) @_fname
+  .
   (variable (single_field_variable) @local.definition.var)
   (#eq? @_fname "bind"))
 
