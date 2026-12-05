@@ -377,6 +377,10 @@
           "named": true
         },
         {
+          "type": "misplaced_logical_CE",
+          "named": true
+        },
+        {
           "type": "not_CE",
           "named": true
         },
@@ -386,10 +390,6 @@
         },
         {
           "type": "pattern_CE",
-          "named": true
-        },
-        {
-          "type": "symbol",
           "named": true
         },
         {
@@ -1849,6 +1849,21 @@
         },
         {
           "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "misplaced_logical_CE",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "conditional_element",
           "named": true
         }
       ]

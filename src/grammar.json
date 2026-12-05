@@ -1813,26 +1813,37 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_misplaced_logical_CE"
+          "name": "misplaced_logical_CE"
         }
       ]
     },
-    "_misplaced_logical_CE": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "STRING",
-          "value": "logical"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_variable_symbol"
-        }
-      ]
+    "misplaced_logical_CE": {
+      "type": "PREC",
+      "value": -1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "STRING",
+            "value": "logical"
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "SYMBOL",
+              "name": "conditional_element"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
     },
     "deffacts_construct": {
       "type": "SEQ",
@@ -2653,10 +2664,6 @@
         {
           "type": "STRING",
           "value": "forall"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "conditional_element"
         },
         {
           "type": "REPEAT1",

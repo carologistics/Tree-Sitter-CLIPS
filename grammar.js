@@ -213,9 +213,9 @@ delayed_do_for_all_facts_expression: $ => seq(
 	_logical_conditional_element: $ => $.logical_CE,
 	_later_conditional_element: $ => choice(
 	  $.pattern_CE, $.assigned_pattern_CE, $.not_CE, $.and_CE, $.or_CE,
-	  $.test_CE, $.exists_CE, $.forall_CE, $._misplaced_logical_CE
+	  $.test_CE, $.exists_CE, $.forall_CE, $.misplaced_logical_CE
 	),
-	_misplaced_logical_CE: $ => seq('(', 'logical', $._variable_symbol),
+	misplaced_logical_CE: $ => prec(-1, seq('(', 'logical', repeat1($.conditional_element), ')')),
     deffacts_construct: $ => seq('(','deffacts', $._deffacts_name, optional($.comment), repeat($.deffacts_body), ')'),
 	deffacts_body: $ => $.RHS_pattern,
 
@@ -284,7 +284,7 @@ delayed_do_for_all_facts_expression: $ => seq(
 
     exists_CE: $ => seq('(','exists', repeat1($.conditional_element), ')'),
 
-    forall_CE: $ => seq('(','forall', $.conditional_element, repeat1($.conditional_element), ')'),
+    forall_CE: $ => seq('(','forall', repeat1($.conditional_element), ')'),
 
     ordered_pattern_CE: $ => seq('(', $._fact_name, repeat($.constraint), ')'),
 

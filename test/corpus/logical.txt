@@ -1,0 +1,104 @@
+================================================================================
+Logical CEs first, a later logical is a misplaced_logical_CE
+================================================================================
+
+(defrule placed
+   (logical (a))
+   (logical (b))
+   (c)
+   =>
+   (assert (d)))
+
+(defrule misplaced
+   (a)
+   (logical (b) (c))
+   =>
+   (assert (d)))
+
+--------------------------------------------------------------------------------
+
+(CLIPS_program
+  (construct
+    (defrule_construct
+      (name
+        (symbol))
+      (defrule_body
+        (conditional_element
+          (logical_CE
+            (conditional_element
+              (pattern_CE
+                (ordered_pattern_CE
+                  (name
+                    (symbol)))))))
+        (conditional_element
+          (logical_CE
+            (conditional_element
+              (pattern_CE
+                (ordered_pattern_CE
+                  (name
+                    (symbol)))))))
+        (conditional_element
+          (pattern_CE
+            (ordered_pattern_CE
+              (name
+                (symbol)))))
+        (action
+          (function_call
+            (fact_action
+              (fact_action_name)
+              (RHS_pattern
+                (ordered_RHS_pattern
+                  (name
+                    (symbol))))))))))
+  (construct
+    (defrule_construct
+      (name
+        (symbol))
+      (defrule_body
+        (conditional_element
+          (pattern_CE
+            (ordered_pattern_CE
+              (name
+                (symbol)))))
+        (conditional_element
+          (misplaced_logical_CE
+            (conditional_element
+              (pattern_CE
+                (ordered_pattern_CE
+                  (name
+                    (symbol)))))
+            (conditional_element
+              (pattern_CE
+                (ordered_pattern_CE
+                  (name
+                    (symbol)))))))
+        (action
+          (function_call
+            (fact_action
+              (fact_action_name)
+              (RHS_pattern
+                (ordered_RHS_pattern
+                  (name
+                    (symbol)))))))))))
+
+================================================================================
+A forall with one CE still parses
+================================================================================
+
+(defrule r (forall (a)) =>)
+
+--------------------------------------------------------------------------------
+
+(CLIPS_program
+  (construct
+    (defrule_construct
+      (name
+        (symbol))
+      (defrule_body
+        (conditional_element
+          (forall_CE
+            (conditional_element
+              (pattern_CE
+                (ordered_pattern_CE
+                  (name
+                    (symbol)))))))))))

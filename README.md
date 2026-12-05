@@ -1,8 +1,8 @@
 # Tree-Sitter-CLIPS
 
-A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for [CLIPS](https://www.clipsrules.net/) 6.4.2, with syntax highlighting queries.
+A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for [CLIPS](https://www.clipsrules.net/) 6.4.2 with syntax highlighting queries.
 
-This repository is a fork of [TarikViehmann/tree-sitter-CLIPS](https://github.com/TarikViehmann/tree-sitter-CLIPS), adapted to serve as the parser for the [CLIPS Language Server](https://github.com/carologistics/CLIPS-language-server). It provides the Node.js binding the server builds on and can also be used directly for tree-sitter syntax highlighting in editors such as Neovim.
+This repository is a fork of [TarikViehmann/tree-sitter-CLIPS](https://github.com/TarikViehmann/tree-sitter-CLIPS) adapted to serve as the parser for the [CLIPS Language Server](https://github.com/carologistics/CLIPS-language-server). It provides the Node.js binding the server builds on and can also be used directly for tree-sitter syntax highlighting in editors such as Neovim.
 
 ## Requirements
 
